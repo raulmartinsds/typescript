@@ -1,16 +1,19 @@
-import { calcularMedia, calcularMediana } from "./math-utils";
+import { calcularMedia, calcularMediana, filtrarAtipicos } from "./math-utils";
 
-const datos = [4, 8, 15, 16, 23, 42];
+const datos = [10, 12, 11, 13, 12, 11, 10, 95];
 
-console.log("Media:", calcularMedia(datos));
-console.log("Media de un array vacío:", calcularMedia([]));
+console.log("Media con el atípico:", calcularMedia(datos));
+console.log("Mediana:", calcularMediana(datos));
+console.log("Sin atípicos (límite 2):", filtrarAtipicos(datos));
+console.log("Media sin atípicos:", calcularMedia(filtrarAtipicos(datos)));
 
-console.log("Mediana (par):", calcularMediana([4, 8, 15, 16, 23, 42]));
-console.log("Mediana (impar):", calcularMediana([3, 1, 2]));
-console.log("Mediana (vacío):", calcularMediana([]));
+console.log("Límite 1:", filtrarAtipicos([4, 8, 15, 16, 23, 42], 1));
+console.log("Límite 2:", filtrarAtipicos([4, 8, 15, 16, 23, 42], 2));
+console.log("Vacío:", filtrarAtipicos([]));
+console.log("Todos iguales:", filtrarAtipicos([5, 5, 5]));
 
-const original = [3, 1, 2];
-calcularMediana(original);
-console.log("Original intacto:", original);
-
-console.log("Con 10, 9 y 100:", calcularMediana([10, 9, 100]));
+try {
+    filtrarAtipicos([1, 2, 3], 0);
+} catch (error) {
+    console.log("Límite 0:", (error as Error).message);
+}
